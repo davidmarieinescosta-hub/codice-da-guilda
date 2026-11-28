@@ -357,3 +357,13 @@
 - **Fiz**: Corrigi o T1 e fiz o T4, o que já me fez avançar bastante hoje.
 - **Travei**: Travei no T4 no hora de reescrever as funções e tive que conseultar a função que estva tentano reescrever pois não estava conseguindo lembrar.
 - **Entendi**: Que eu preciso ter mais domínio da linguagem e da lógica, para não precisar ficar decorrando mas, sim entender o código.
+
+### Dia 30 — 25/11/2026
+- **Fiz**: Descobri que havia duas entradas que quebravam, por conta dos valores, uma letra no lugar do nível.
+- **Travei**: Travei, problema do README em outra máquina, onde descobri um problema. 
+- **Entendi**: Que os detalhes são de uma importância crucial no programa.
+
+### Dia 31 — 27/11/2026
+- **Fiz**: O T6, o mapa no papel, sem abrir o código.
+- **Travei**: Travei completamento no T6 na hora de desenhar o mapa, consegui fazer um esboço intendível, mas faltava profundidade.
+- **Entendi**: Que eu preciso ter um conhecimento profundo e detalhista de cada programa que vou fazer no futuro.

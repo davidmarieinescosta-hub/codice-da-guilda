@@ -370,3 +370,45 @@
   a prova **não** foi sem ajuda, e não conta como cumprida.
 - O que mudei/decidi: Escolhi a opção B porque seria o melhor para o código e a opção A so funcionaria caso ja tivesse um heroi, por isso a opçao B se encaizava perfeitamente.
 - O que mudei/decidi: Que eu preciso ter mais conhecimento do código em si.
+
+## Dia 30 — 25/11 (o T3, o T5 e um PR que caiu na branch morta)
+
+- Pergunta: "vamos começar"; "confere se tudo está correto, e caso precise
+  atualizar alguma coisa faça"; "voltamos para o T3"; "vamos então"; "Me
+  explique melhor" (sobre o T5); "não tem como informar que a digitação está
+  errada?"; "os dois não seria a melhor opção?"; "na Guilda"; "confira se a
+  main está limpa".
+- Resposta: a IA auditou o repositório e achou o `CLAUDE.md` descrevendo o
+  projeto de 02/11 (119 commits) e o README prometendo "17 comandos em dois
+  cenários" quando já eram 26 em quatro — corrigiu os dois no PR #50.
+  No T3, reproduziu as duas entradas que quebravam o menu e implementou o que
+  eu escolhi: laço no nível (A1) e aviso para opção inexistente (B1).
+  No T5, eu clonei o repositório numa pasta nova e segui só o README; foi lá
+  que achei o bug do espaço em `buscar`. A IA propôs duas camadas (avisar no
+  cadastro e sugerir o parecido na busca) e eu escolhi as duas, com a
+  comparação morando na `Guilda`.
+- **Erro da IA:** ao montar a descrição do PR #51 dentro de aspas duplas, as
+  crases dos blocos de código viraram substituição de comando no bash e o
+  corpo saiu quebrado. Corrigiu passando o texto por arquivo.
+- **Erro da IA (mais grave):** empilhou o PR #52 na branch do #51. Quando o
+  #51 foi mergeado sem apagar a branch, o #52 fechou **na branch morta** e o
+  T5 não chegou à `main`. Conserto: `cherry-pick` numa branch nova, PR #53.
+  A regra que sobra: **ao mergear um PR que serve de base para outro, apague
+  a branch**.
+- Mergeados: #49, #50, #51 e #53. `main` em `629a8c4`.
+- O que mudei/decidi: porque deixaria o programa mais completo.
+- O que mudei/decidi: Porque assim terei certeza que o usuário saberá que está algo errado, e ele vai ter a sugestão da escrita correta, ou seja ele vai receber a notícia e poder consertar.
+- O que mudei/decidi: Porque isso tem relação a guilda e não apenas a um heroi específico.
+
+## Dia 31 — 27/11 (o T6 e o mapa do herói)
+
+- Pergunta: "vamos fazer o registro da rastro"; "me explique antes o T6"; "e se eu
+  não lembrar?"; "pode escrever que eu corrijo"; "eu acho que está ótimo e eu quero
+  que vc faça uma descrição do mapa no obsidian".
+- Resposta: a IA conduziu o T6 por perguntas, porque o desenho estava no papel. As
+  respostas apontaram para arquivos em vez de objetos em quatro de quatro casos —
+  e isso virou o achado do dia, registrado no PR #54 e na nota do vault.
+  A IA escreveu a seção nova do `ARQUITETURA.md` e a nota do Obsidian; o autor
+  revisou e aprovou antes do commit.
+- O que mudei/decidi: O T6 mostrou que eu não estava analisando o objeto e sim o arquivo.
+- Commits: PR #54 mergeado. `main` em `508d73b`.
