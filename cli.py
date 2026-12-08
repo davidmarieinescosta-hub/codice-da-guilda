@@ -56,6 +56,7 @@ def exibir_numeros(guilda: Guilda) -> None:
         print("Nenhum herói na guilda.")
     else:
         print(f"{numeros['mais_forte']}, é o mais forte")
+        print(f"{numeros['mais_fraco']}, é o mais fraco")
 
 
 def cadastrar_heroi(guilda: Guilda, nome: str, classe: str, nivel: int) -> None:

@@ -2,21 +2,32 @@
 
 
 def mostrar_numeros(herois: list) -> dict:
-    """Devolve o total, a média de nível e o mais forte da guilda."""
+    """Devolve o total, a média de nível, o mais forte da guilda e o mais fraco."""
     if len(herois) == 0:                       # o guarda da porta — decisão A
-        return {"quantos": 0, "media": 0, "mais_forte": None}
-    total = 0                                  # o seu cofre do Dia 6, intacto
-    # None = "ainda não vi nenhum herói". Nenhum nível válido é None, então
-    # ele não colide com dado de verdade — com 0, o herói mais forte de nível
-    # 0 (ou negativo) nunca entrava na disputa.
+        return {"quantos": 0, "media": 0, "mais_forte": None, "mais_fraco": None}
+    total = 0
     mais_forte = None
     nome_mais_forte = ""
-    for heroi in herois:
+    mais_fraco = None
+    nome_mais_fraco = ""
+
+    for heroi in herois:                       # um laço só, uma soma só
         total = total + heroi.nivel
-        if mais_forte is None or heroi.nivel > mais_forte:
+
+        if mais_forte is None or heroi.nivel > mais_forte:    # o maior
             mais_forte = heroi.nivel
             nome_mais_forte = heroi.nome
-    return {"quantos": len(herois), "media": total / len(herois), "mais_forte": nome_mais_forte}
+
+        if mais_fraco is None or heroi.nivel < mais_fraco:    # o menor — a letra que vira
+            mais_fraco = heroi.nivel
+            nome_mais_fraco = heroi.nome
+
+    return {
+        "quantos": len(herois),
+        "media": total / len(herois),
+        "mais_forte": nome_mais_forte,
+        "mais_fraco": nome_mais_fraco,
+    }
 
 
 def formatar_lista(herois: list) -> list:
