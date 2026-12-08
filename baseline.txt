@@ -28,6 +28,7 @@ $ python main.py numeros
 4 heróis na guilda
 31.75, é a média do nível da guilda
 Cedric, é o mais forte
+Dara, é o mais fraco
 [código de saída: 0]
 
 $ python main.py cadastrar --nome Elga --classe Clérigo --nivel 5
@@ -46,6 +47,7 @@ $ python main.py numeros
 5 heróis na guilda
 26.4, é a média do nível da guilda
 Cedric, é o mais forte
+Elga, é o mais fraco
 [código de saída: 0]
 
 $ python main.py buscar
@@ -140,6 +142,7 @@ $ python main.py numeros
 2 heróis na guilda
 -1.5, é a média do nível da guilda
 Ivy, é o mais forte
+Grimm, é o mais fraco
 [código de saída: 0]
 
 === pergaminhos com defeito ===
