@@ -5,3 +5,6 @@ __pycache__/
 .claude/settings.json
 # dado gerado a cada execução: cada pessoa que rodar cria o seu
 herois.json
+
+# banco gerado pelo migrar.py: cada pessoa que rodar cria o seu
+guilda.db
