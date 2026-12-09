@@ -412,3 +412,28 @@
   revisou e aprovou antes do commit.
 - O que mudei/decidi: O T6 mostrou que eu não estava analisando o objeto e sim o arquivo.
 - Commits: PR #54 mergeado. `main` em `508d73b`.
+
+## Dia 32 — 07/12 (o T4: o mais fraco, e o Ato IV na mesa)
+
+- Pergunta: "o T4 realmente precisa ser refeito?"; "vamos de mais fraco"; "vai ficar
+  mais ou menos assim?"; "pode me mostrar as linhas prontas"; "pode colocar vc";
+  "antes vamos falar do ato 4"; "vamos fazer o rastro do dia".
+- Resposta: a IA propôs trocar a reescrita por uma **modificação nova** — mostrar o
+  herói mais fraco no `numeros` — porque refazer as mesmas funções mediria memória,
+  não habilidade. O autor tentou sozinho e acertou a **estrutura** (dois pares de
+  variáveis, `None` como ponto de partida), mas errou quatro bordas: indentação de
+  3 espaços, `total` somado no segundo laço, `>` no lugar de `<`, e o `return` da
+  guilda vazia sem a chave nova.
+- A correção foi feita junto, e a baseline provou o acerto: **três linhas novas,
+  nenhuma removida, e a média intacta** — se o total fosse somado duas vezes, ela
+  apareceria dobrada no diff.
+- **O que o T4 mostrou:** na Regra 4, o autor respondeu de primeira por que a
+  impressão fica dentro do `else` ("na guilda vazia os dois são None"). O modelo da
+  função está inteiro; o que falha são as **bordas**.
+- A IA leu a régua do Ato IV; o autor nomeou as três partes: modelar, trocar o
+  repositório, escrever as 12 consultas.
+- Também neste dia: o `ARQUITETURA.md` apareceu com a seção do T6 **colada duas
+  vezes** (edição acidental, não commitada). A IA desfez com `git restore`.
+- O que mudei/decidi: Decidi trocar a reescrita por uma modificação porque poedria trazer mais conteúdo e profundidade para o programa.
+- O que mudei/decidi: o T4 mostrou que eu sei o caminho principal mas que eu erro os cantos.
+- Commits: PR #56 mergeado. `main` em `5d74a19`.

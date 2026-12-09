@@ -367,3 +367,8 @@
 - **Fiz**: O T6, o mapa no papel, sem abrir o código.
 - **Travei**: Travei completamento no T6 na hora de desenhar o mapa, consegui fazer um esboço intendível, mas faltava profundidade.
 - **Entendi**: Que eu preciso ter um conhecimento profundo e detalhista de cada programa que vou fazer no futuro.
+
+### Dia 32 — 07/12/2026
+- **Fiz**: Terminei o T4 e a atividade de correção do Ato III que o mestre pediu.
+- **Travei**: Pedi ajuda no T4 mas eu mesmo escrevi as linhas, só errei nos detalhes do código.
+- **Entendi**: Que eu tenho compreesão do todo do código de como ele funciona, mas preciso aprender mais sobre os detalhes.
