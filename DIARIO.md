@@ -372,3 +372,8 @@
 - **Fiz**: Terminei o T4 e a atividade de correção do Ato III que o mestre pediu.
 - **Travei**: Pedi ajuda no T4 mas eu mesmo escrevi as linhas, só errei nos detalhes do código.
 - **Entendi**: Que eu tenho compreesão do todo do código de como ele funciona, mas preciso aprender mais sobre os detalhes.
+
+### Dia 33 — 09/12/2026
+- **Fiz**: Provei que tive sucesso no ato III, com a troca de repositório é de duas linhas, e modelei o banco de dados.
+- **Travei**: Pensei em uma forma de organização do banco de dados, mas não era a correta, a régua tinha pedido outra coisa.
+- **Entendi**: que a mesma missão feita por dois heróis vira uma linha e dois pares — e que o JSON não conseguia representar isso, por isso que a troca para o sql vai ser muito importante para o resto do programa.
