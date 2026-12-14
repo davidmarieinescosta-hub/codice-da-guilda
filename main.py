@@ -3,7 +3,7 @@ import argparse
 
 import cli
 from guilda import Guilda
-from repositorio import RepositorioJson
+from repositorio_sqlite import RepositorioSqlite
 
 
 def montar_parser() -> argparse.ArgumentParser:
@@ -48,7 +48,7 @@ def main() -> None:
     parser = montar_parser()
     args = parser.parse_args()
 
-    guilda = Guilda(RepositorioJson())
+    guilda = Guilda(RepositorioSqlite())
 
     if args.comando is None:
         cli.menu(guilda)
