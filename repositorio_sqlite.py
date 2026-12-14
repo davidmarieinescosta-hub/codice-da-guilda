@@ -17,7 +17,7 @@ from pathlib import Path
 
 from heroi import Heroi
 from missao import Missao
-from repositorio import Repositorio
+from repositorio import PergaminhoInvalido, Repositorio, validar_heroi, validar_missao
 
 BASE = Path(__file__).parent
 BANCO = BASE / "guilda.db"
@@ -59,19 +59,22 @@ class RepositorioSqlite(Repositorio):
 
             herois = []
             for heroi_id, nome, classe, nivel in linhas:
-                missoes = [
-                    Missao(nome_missao, dificuldade)
-                    for nome_missao, dificuldade in con.execute(
-                        "SELECT m.nome, m.dificuldade"
-                        " FROM heroi_missao hm"
-                        " JOIN missao m ON m.id = hm.missao_id"
-                        " WHERE hm.heroi_id = ?"
-                        " ORDER BY m.id",
-                        (heroi_id,),
-                    )
-                ]
+                validar_heroi(nome, classe, nivel)
+                missoes = []
+                for nome_missao, dificuldade in con.execute(
+                    "SELECT m.nome, m.dificuldade"
+                    " FROM heroi_missao hm"
+                    " JOIN missao m ON m.id = hm.missao_id"
+                    " WHERE hm.heroi_id = ?"
+                    " ORDER BY m.id",
+                    (heroi_id,),
+                ):
+                    validar_missao(nome_missao, dificuldade)
+                    missoes.append(Missao(nome_missao, dificuldade))
                 herois.append(Heroi(nome, classe, nivel, missoes))
             return herois, None
+        except PergaminhoInvalido as erro:
+            return [], f"O banco tem um herói com defeito ({erro}) — a guilda começa vazia."
         except sqlite3.DatabaseError as erro:
             return [], f"O banco não pôde ser lido ({erro}) — a guilda começa vazia."
         finally:

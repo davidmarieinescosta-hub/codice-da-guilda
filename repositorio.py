@@ -9,6 +9,26 @@ class PergaminhoInvalido(Exception):
     """Um herói do pergaminho não tem a forma que o programa espera."""
 
 
+def validar_heroi(nome, classe, nivel) -> None:
+    """Levanta PergaminhoInvalido se um campo obrigatório do herói não serve.
+
+    Fica aqui, e não dentro de um repositório, porque as duas fontes — o JSON
+    e o banco — precisam da mesma regra. Se ela morasse num só, o outro
+    repositório aceitaria o que este recusa.
+    """
+    for campo, valor in (("nome", nome), ("classe", classe), ("nivel", nivel)):
+        if valor is None:
+            raise PergaminhoInvalido(f"herói sem o campo '{campo}'")
+    if not isinstance(nivel, int):
+        raise PergaminhoInvalido("o campo 'nivel' não é um número")
+
+
+def validar_missao(nome, dificuldade) -> None:
+    """Levanta PergaminhoInvalido se a missão estiver incompleta."""
+    if nome is None or dificuldade is None:
+        raise PergaminhoInvalido("uma missão do herói está incompleta")
+
+
 class Repositorio(ABC):
     """O contrato de quem guarda e carrega heróis."""
 
@@ -64,19 +84,13 @@ class RepositorioJson(Repositorio):
         if not isinstance(dicionario, dict):
             raise PergaminhoInvalido("um item do pergaminho não é um herói")
 
-        for campo in ("nome", "classe", "nivel"):
-            if campo not in dicionario:
-                raise PergaminhoInvalido(f"herói sem o campo '{campo}'")
-
-        if not isinstance(dicionario["nivel"], int):
-            raise PergaminhoInvalido("o campo 'nivel' não é um número")
+        validar_heroi(dicionario.get("nome"), dicionario.get("classe"), dicionario.get("nivel"))
 
         missoes = []
         for uma_missao in dicionario.get("missoes", []):
             if not isinstance(uma_missao, dict):
                 raise PergaminhoInvalido("uma missão do herói não é um objeto")
-            if "nome" not in uma_missao or "dificuldade" not in uma_missao:
-                raise PergaminhoInvalido("uma missão do herói está incompleta")
+            validar_missao(uma_missao.get("nome"), uma_missao.get("dificuldade"))
             missoes.append(Missao(uma_missao["nome"], uma_missao["dificuldade"]))
         return Heroi(
             dicionario["nome"],
