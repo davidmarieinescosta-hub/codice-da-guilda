@@ -437,3 +437,26 @@
 - O que mudei/decidi: Decidi trocar a reescrita por uma modificação porque poedria trazer mais conteúdo e profundidade para o programa.
 - O que mudei/decidi: o T4 mostrou que eu sei o caminho principal mas que eu erro os cantos.
 - Commits: PR #56 mergeado. `main` em `5d74a19`.
+
+## Dia 33 — 09/12 (o Ato IV começa: a costura, o schema e a migração)
+
+- Pergunta: "vamos fazer o rastro e continuar"; "me explique direito que vou ter que
+  fazer porque tem coisas que eu não sei fazer"; "preenchi, rode"; "vamos de B" (o
+  modelo N:N); "o que vc me sugere em relação a essa decisão" (deduplicação);
+  "vamos fechar".
+- Resposta: antes de qualquer SQL, a IA propôs o **teste da costura** — um
+  `RepositorioMemoria` que guarda os heróis numa lista e entra no `main.py` por duas
+  linhas. O autor escreveu a classe (com as explicações da IA nas partes que não
+  conhecia) e o teste provou que a `Guilda` não pergunta de onde vem o dado. O
+  `main.py` foi revertido e a classe ficou como dublê de teste (PR #58).
+- No modelo, o autor primeiro disse que missão **não** pode ser compartilhada (1:N).
+  A IA lembrou que a régua exige um N:N herói ↔ missão, e ele mudou para **B** —
+  missões são da guilda. A IA apontou que o JSON **aninhado** escondia isso.
+- `schema.sql` e `migrar.py` foram escritos pela IA e testados. O autor decidiu a
+  **deduplicação**: a mesma missão é a que tem **nome e dificuldade** iguais.
+- **O achado técnico:** o SQLite não cobra chaves estrangeiras sem
+  `PRAGMA foreign_keys = ON`, e a checagem vale por conexão. Sem ela, um vínculo com
+  herói inexistente entra sem aviso.
+- O que mudei/decidi: aceitei porque iria cumprir de melhor forma os requizitos do ato.
+- O que mudei/decidi: POrque com certeza ficaria mais organizado.
+- Commits: PR #58 e PR #59 mergeados. `main` em `95b1be4`.
