@@ -7,10 +7,12 @@ o comportamento do programa também não mudou.
 Uso (da raiz do repositório): python baseline.py
 """
 
-import json
 import os
 import subprocess
 import sys
+
+from heroi import Heroi
+from repositorio_sqlite import BANCO, RepositorioSqlite
 
 # Os dados de teste ficam aqui, e não no herois.json: o baseline precisa ser
 # reproduzível — os mesmos heróis em toda execução.
@@ -70,26 +72,9 @@ CENARIOS = [
     ("guilda com níveis zero ou negativos", NEGATIVOS, COMANDOS_NEGATIVOS),
 ]
 
-# Pergaminhos que o programa deve recusar. Aqui o arquivo é escrito como
-# texto cru, e não por json.dump: o defeito é justamente não ser uma lista
-# de heróis bem formados.
-PERGAMINHOS_DEFEITUOSOS = [
-    ("zero bytes", ""),
-    ("null", "null"),
-    ("chaves vazias", "{}"),
-    ("dicionário com conteúdo", '{"Aldric": 42}'),
-    (
-        "herói sem nível",
-        '[{"nome": "Aldric", "classe": "Mago", "nivel": 42},'
-        ' {"nome": "Bryn", "classe": "Ladino"}]',
-    ),
-    ("nível como texto", '[{"nome": "Aldric", "classe": "Mago", "nivel": "10"}]'),
-    (
-        "missão incompleta",
-        '[{"nome": "Aldric", "classe": "Mago", "nivel": 42,'
-        ' "missoes": [{"nome": "Caçar o dragão"}]}]',
-    ),
-]
+# Os sete pergaminhos defeituosos do T2 saíram daqui: eles testavam o
+# RepositorioJson, e o programa agora usa o banco. Viraram um teste da
+# classe, em testes_do_pergaminho.py.
 
 
 def rodar(comando: list, entrada: str | None) -> subprocess.CompletedProcess:
@@ -106,15 +91,14 @@ def rodar(comando: list, entrada: str | None) -> subprocess.CompletedProcess:
 
 
 def escrever_herois(herois: list) -> None:
-    """Grava a lista no herois.json — o mesmo arquivo que o programa lê."""
-    with open("herois.json", "w", encoding="utf-8") as arquivo:
-        json.dump(herois, arquivo, ensure_ascii=False, indent=2)
+    """Grava a lista no banco — a mesma fonte que o programa lê."""
+    objetos = [Heroi(h["nome"], h["classe"], h["nivel"]) for h in herois]
+    RepositorioSqlite().salvar(objetos)
 
 
 def main() -> None:
-    """Grava o baseline e devolve o herois.json do autor ao que era."""
-    with open("herois.json", encoding="utf-8") as arquivo:
-        original = arquivo.read()
+    """Grava o baseline e devolve o banco do autor ao que era."""
+    original = BANCO.read_bytes() if BANCO.exists() else None
     try:
         with open("baseline.txt", "w", encoding="utf-8") as saida:
             for nome, dados, comandos in CENARIOS:
@@ -127,20 +111,11 @@ def main() -> None:
                     if processo.stderr:
                         saida.write("[erro]\n" + processo.stderr)
                     saida.write(f"[código de saída: {processo.returncode}]\n\n")
-
-            saida.write("=== pergaminhos com defeito ===\n\n")
-            for nome, conteudo in PERGAMINHOS_DEFEITUOSOS:
-                with open("herois.json", "w", encoding="utf-8") as arquivo:
-                    arquivo.write(conteudo)
-                saida.write(f"$ [herois.json] {nome}\n")
-                processo = rodar(["listar"], None)
-                saida.write(processo.stdout)
-                if processo.stderr:
-                    saida.write("[erro]\n" + processo.stderr)
-                saida.write(f"[código de saída: {processo.returncode}]\n\n")
     finally:
-        with open("herois.json", "w", encoding="utf-8") as arquivo:
-            arquivo.write(original)
+        if original is None:
+            BANCO.unlink(missing_ok=True)
+        else:
+            BANCO.write_bytes(original)
 
 
 if __name__ == "__main__":
