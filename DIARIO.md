@@ -377,3 +377,8 @@
 - **Fiz**: Provei que tive sucesso no ato III, com a troca de repositório é de duas linhas, e modelei o banco de dados.
 - **Travei**: Pensei em uma forma de organização do banco de dados, mas não era a correta, a régua tinha pedido outra coisa.
 - **Entendi**: que a mesma missão feita por dois heróis vira uma linha e dois pares — e que o JSON não conseguia representar isso, por isso que a troca para o sql vai ser muito importante para o resto do programa.
+
+### Dia 34 — 14/12/2026
+- **Fiz**: Troquei o respositório do programa, e isso deixou o programa da mesma forma, o comportamento do programa ficou igual.
+- **Travei**: a baseline quebrou quando o banco entrou no lugar do arquivo; as 96 linhas mudaram e não era bug. Isso foi corrigido para não ter o mesmo problema que o T2
+- **Entendi**: a validação estava no lugar errado — morava no repositório de JSON e o banco não sabia dela. Por isso precisou ser mudado.
