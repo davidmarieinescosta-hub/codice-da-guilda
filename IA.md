@@ -460,3 +460,23 @@
 - O que mudei/decidi: aceitei porque iria cumprir de melhor forma os requizitos do ato.
 - O que mudei/decidi: POrque com certeza ficaria mais organizado.
 - Commits: PR #58 e PR #59 mergeados. `main` em `95b1be4`.
+
+## Dia 34 — 14/12 (o programa roda no banco)
+
+- Pergunta: "o que vamos fazer hj"; "vamos continuar com o que tem que fazer, sem o
+  rastro"; "o que vc recomenda para cada um"; "concordo"; "pronto" (duas vezes);
+  "quero que vc escreva com o máximo de detalhes... no obsidian"; "vamos fechar então".
+- Resposta: a IA escreveu o `RepositorioSqlite` e testou a ida e volta (3 heróis, 2
+  missões, 3 vínculos). Ao trocar o `main.py` para ver o programa rodar no banco, a
+  baseline quebrou — 96 linhas. A IA parou, apresentou as três decisões que faltavam
+  (os pergaminhos defeituosos, a validação e o swap) e recomendou adiar a troca.
+  Depois do merge do #61, extraiu `validar_heroi` e `validar_missao` para
+  `repositorio.py`, usou-as nos dois repositórios, trocou o `main.py` e adaptou a
+  baseline (PR #62). Também escreveu a nota do Obsidian do ato.
+- **O achado:** as validações do T2 moravam só no `RepositorioJson`. O SQLite é
+  dinamicamente tipado e aceitaria `nivel = 'abc'` — o caso 7 voltaria. A regra
+  precisava viver onde os dois repositórios enxergam.
+- O que mudei/decidi: Porque não iria ficar completo sem isso.
+- O que mudei/decidi: Porque dessa forma o programa ficaria mais organizado e não quebraria.
+- Commits: PR #60 (rastro do Dia 33), #61 (`RepositorioSqlite`), #62 (a troca e a
+  baseline — aberto).
