@@ -1,8 +1,14 @@
 class Heroi:
     """Um herói da guilda."""
 
-    def __init__(self, nome: str, classe: str, nivel: int, missoes=None):
-        """Guarda os dados de um herói."""
+    def __init__(self, nome: str, classe: str, nivel: int, missoes=None, id: int | None = None):
+        """Guarda os dados de um herói.
+
+        O `id` é a identidade no banco: `None` enquanto o herói ainda não foi
+        gravado. Quem o preenche é o `RepositorioSqlite` — ao carregar, e ao
+        salvar um herói novo.
+        """
+        self.id = id
         self.nome = nome
         self.classe = classe
         self.nivel = nivel

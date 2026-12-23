@@ -5,9 +5,10 @@ Cumpre o mesmo contrato do `RepositorioJson`: `carregar()` devolve
 
 Duas decisões de desenho:
 
-1. O `salvar` **limpa e reescreve**: apaga as três tabelas e insere a lista de
-   novo, tudo numa transação. Simples, e os `id` do banco não são usados por
-   ninguém fora das próprias tabelas.
+1. O `salvar` **limpa e reescreve** as três tabelas — mas preserva o `id` de
+   quem já tinha: o herói que vem com `id` é regravado com o mesmo número, e
+   só o herói novo recebe um id gerado pelo banco. A identidade não muda a
+   cada gravação.
 2. Se o banco não existir, ele é **criado vazio** a partir do `schema.sql` — sem
    aviso. Um banco vazio é uma estrutura nova, não um dado perdido.
 """
@@ -71,7 +72,7 @@ class RepositorioSqlite(Repositorio):
                 ):
                     validar_missao(nome_missao, dificuldade)
                     missoes.append(Missao(nome_missao, dificuldade))
-                herois.append(Heroi(nome, classe, nivel, missoes))
+                herois.append(Heroi(nome, classe, nivel, missoes, id=heroi_id))
             return herois, None
         except PergaminhoInvalido as erro:
             return [], f"O banco tem um herói com defeito ({erro}) — a guilda começa vazia."
@@ -90,11 +91,22 @@ class RepositorioSqlite(Repositorio):
                 con.execute("DELETE FROM heroi")
 
                 for heroi in herois:
-                    cursor = con.execute(
-                        "INSERT INTO heroi (nome, classe, nivel) VALUES (?, ?, ?)",
-                        (heroi.nome, heroi.classe, heroi.nivel),
-                    )
-                    heroi_id = cursor.lastrowid
+                    if heroi.id is None:
+                        # Herói novo: o banco gera o id, e ele fica guardado
+                        # no próprio objeto.
+                        cursor = con.execute(
+                            "INSERT INTO heroi (nome, classe, nivel) VALUES (?, ?, ?)",
+                            (heroi.nome, heroi.classe, heroi.nivel),
+                        )
+                        heroi.id = cursor.lastrowid
+                    else:
+                        # Herói que já existia: regrava com o MESMO id — a
+                        # identidade não pode mudar a cada gravação.
+                        con.execute(
+                            "INSERT INTO heroi (id, nome, classe, nivel) VALUES (?, ?, ?, ?)",
+                            (heroi.id, heroi.nome, heroi.classe, heroi.nivel),
+                        )
+                    heroi_id = heroi.id
 
                     for missao in heroi.missoes:
                         missao_id = self._achar_ou_criar_missao(con, missao)
