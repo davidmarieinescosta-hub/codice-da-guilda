@@ -17,11 +17,16 @@ class RepositorioMemoria(Repositorio):
 
     def __init__(self):
         self.herois = []
+        self.proximo_id = 1
 
     def carregar(self) -> tuple[list, str | None]:
         """Devolve (lista, aviso) — nunca há aviso, porque não há arquivo."""
         return self.herois, None
 
     def salvar(self, herois: list) -> None:
-        """Guarda a lista que a Guilda entregou."""
+        """Guarda a lista e dá id a quem ainda não tem — como o banco faria."""
         self.herois = herois
+        for heroi in herois:
+            if heroi.id is None:
+                heroi.id = self.proximo_id
+                self.proximo_id += 1

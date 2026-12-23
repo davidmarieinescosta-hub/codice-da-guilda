@@ -22,6 +22,33 @@ class Guilda:
                 return heroi
         return None
 
+    def buscar_por_id(self, id: int) -> Heroi | None:
+        """Devolve o herói com aquele id, ou None se não existir."""
+        for heroi in self.herois:
+            if heroi.id == id:
+                return heroi
+        return None
+
+    def remover(self, id: int) -> bool:
+        """Tira o herói do baú e grava. Devolve False se o id não existir."""
+        heroi = self.buscar_por_id(id)
+        if heroi is None:
+            return False
+        self.herois.remove(heroi)
+        self.repositorio.salvar(self.herois)
+        return True
+
+    def atualizar(self, id: int, nome: str, classe: str, nivel: int) -> Heroi | None:
+        """Troca os dados do herói e grava. Devolve None se o id não existir."""
+        heroi = self.buscar_por_id(id)
+        if heroi is None:
+            return None
+        heroi.nome = nome
+        heroi.classe = classe
+        heroi.nivel = nivel
+        self.repositorio.salvar(self.herois)
+        return heroi
+
     def listar(self) -> list:
         """Devolve todos os heróis da guilda."""
         return self.herois
