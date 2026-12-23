@@ -8,3 +8,6 @@ herois.json
 
 # banco gerado pelo migrar.py: cada pessoa que rodar cria o seu
 guilda.db
+
+# cache do pytest: gerado a cada execução
+.pytest_cache/
