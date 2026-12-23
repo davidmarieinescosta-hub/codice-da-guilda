@@ -1,5 +1,7 @@
 # Codice da Guilda
 
+[![testes](https://github.com/davidmarieinescosta-hub/codice-da-guilda/actions/workflows/testes.yml/badge.svg)](https://github.com/davidmarieinescosta-hub/codice-da-guilda/actions/workflows/testes.yml)
+
 O projeto é um programa de terminal em Python que registra heróis de uma guilda,
 para depois organizá-los em classe e em nível.
 
